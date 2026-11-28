@@ -200,32 +200,32 @@ x-v-office-collabora-base: &v-office-collabora-base
 services:
   v-office-web-amd:
     <<: *v-office-web-base
-    profiles: ["amd"]
+    profiles: ["amd-cpu"]
     image: ${V_OFFICE_AMD_IMAGE}
 
   v-office-storage-amd:
     <<: *v-office-storage-base
-    profiles: ["amd"]
+    profiles: ["amd-cpu"]
     image: ${V_OFFICE_STORAGE_AMD_IMAGE}
 
   v-office-collabora-amd:
     <<: *v-office-collabora-base
-    profiles: ["amd"]
+    profiles: ["amd-cpu"]
     image: ${V_OFFICE_COLLABORA_AMD_IMAGE}
 
   v-office-web-arm:
     <<: *v-office-web-base
-    profiles: ["arm"]
+    profiles: ["arm-cpu"]
     image: ${V_OFFICE_ARM_IMAGE}
 
   v-office-storage-arm:
     <<: *v-office-storage-base
-    profiles: ["arm"]
+    profiles: ["arm-cpu"]
     image: ${V_OFFICE_STORAGE_ARM_IMAGE}
 
   v-office-collabora-arm:
     <<: *v-office-collabora-base
-    profiles: ["arm"]
+    profiles: ["arm-cpu"]
     image: ${V_OFFICE_COLLABORA_ARM_IMAGE}
 
 networks:

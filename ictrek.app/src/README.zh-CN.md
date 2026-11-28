@@ -1,5 +1,7 @@
 # V-Office
 
+升级时保留应用存储，为旧 `amd` 和 `arm` 分别选择 `amd-cpu` 和 `arm-cpu`。通过 VOS API 升级时显式传入新 `profiles`。回退时选择旧版本对应选项。应用 API 保持一致。
+
 本地优先的浏览器 Office 套件，直接在浏览器中查看和编辑 Word（.doc/.docx）、Excel（.xlsx）、PowerPoint（.pptx）文档。安装后自动完成 VOS 免登录，并使用 VOS 自动分配的应用私有存储。
 
 ## 功能
