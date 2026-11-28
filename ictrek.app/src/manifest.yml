@@ -61,7 +61,7 @@ oauth2:
     refresh_token_ttl: 1209600
 
 profiles:
-  - name: amd
+  - name: amd-cpu
     title:
       zh-CN: AMD64
       en: AMD64
@@ -70,8 +70,8 @@ profiles:
       en: x86_64 / AMD64 platform, using the v-office images from the AMD_with_cuda sheet.
     caps:
       arch: amd64
-    conflicts: [arm]
-  - name: arm
+    conflicts: [arm-cpu]
+  - name: arm-cpu
     title:
       zh-CN: ARM64
       en: ARM64
@@ -80,4 +80,4 @@ profiles:
       en: ARM64 platform, using the v-office images from the ARM_with_cuda sheet.
     caps:
       arch: arm64
-    conflicts: [amd]
+    conflicts: [amd-cpu]
