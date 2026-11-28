@@ -97,7 +97,7 @@ validate_staged_files() {
   local profile_spec profile sheet_title
   for profile_spec in "${PROFILES[@]}"; do
     IFS='|' read -r profile sheet_title <<< "$profile_spec"
-    expected_profiles+=("$profile")
+    expected_profiles+=("${profile}-cpu")
   done
   "${PYTHON_BIN}" - "${STAGE_DIR}/manifest.yml" "${STAGE_DIR}/docker-compose.yml" "${expected_profiles[@]}" <<'PYPROFILE' \
     || die "manifest/docker-compose profile contract validation failed"
