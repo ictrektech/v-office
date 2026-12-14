@@ -4,6 +4,10 @@ During upgrades, keep app storage and select `amd-cpu` for `amd` or `arm-cpu` fo
 
 Local-first browser office suite for viewing and editing Word (.doc/.docx), Excel (.xlsx) and PowerPoint (.pptx) documents entirely in the browser. After installation it signs in via VOS automatically and uses private app storage assigned by VOS.
 
+## Offline startup
+
+Once installation has completed and the images are present locally, booting or restarting the app offline reuses those images without contacting the external registry; on cold boot Docker recreates the runtime directory without waiting for the platform to create it first.
+
 ## Features
 
 - Open and edit `.docx`, `.xlsx` and `.pptx` documents

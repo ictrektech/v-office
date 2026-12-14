@@ -20,11 +20,22 @@
 # 详见 collab-root 路由上的说明。
 # =============================================================================
 
+# 在平台注入之前先声明 VOS 运行时目录绑定：宿主机 /run 重启后为空，
+# 声明后 Docker 冷启动会自动重建该目录，应用容器可离线恢复。
+x-v-office-runtime: &v-office-runtime
+  type: bind
+  source: /var/run/vos/apps/com.ictrek.v-office
+  target: /var/run/vos/apps/com.ictrek.v-office
+  bind:
+    create_host_path: true
+
 x-v-office-web-base: &v-office-web-base
   restart: unless-stopped
-  pull_policy: always
+  pull_policy: missing
   environment:
     VOS_APP_VERSION: "__APP_VERSION__"
+  volumes:
+    - *v-office-runtime
   networks:
     vos_default:
       aliases:
@@ -64,6 +75,7 @@ x-v-office-web-base: &v-office-web-base
     - "traefik.http.services.${COMPOSE_PROJECT_NAME:-v-office}-web.loadbalancer.server.port=80"
   healthcheck:
     test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/"]
+    start_interval: 1s
     interval: 30s
     timeout: 10s
     start_period: 15s
@@ -71,7 +83,7 @@ x-v-office-web-base: &v-office-web-base
 
 x-v-office-storage-base: &v-office-storage-base
   restart: unless-stopped
-  pull_policy: always
+  pull_policy: missing
   # agent 出网闸门要在容器内配 iptables（见 server/egress_guard.py）：按 agent
   # 的专属 uid 把 pi 的出口收敛到模型网关，其余全丢。缺这个能力时闸门自动降级
   # 成「不生效」并记日志（服务端只记 warning，不拒绝启动）。
@@ -126,6 +138,7 @@ x-v-office-storage-base: &v-office-storage-base
     V_SCHEDULER_URL: ${V_SCHEDULER_URL:-http://v-scheduler:8080}
     V_OFFICE_AI_MODEL_SOURCE: ${V_OFFICE_AI_MODEL_SOURCE:-auto}
   volumes:
+    - *v-office-runtime
     # 应用私有存储：每个用户读写自己名下的 documents/<用户名>/
     - ${VOS_APP_STORAGE_PATH}/documents:/data
     # 平台「数据访问授权」里授权的目录，VOS 注入 VOS_APP_EXPOSED_PATH。其下
@@ -143,6 +156,7 @@ x-v-office-storage-base: &v-office-storage-base
     - "traefik.http.services.${COMPOSE_PROJECT_NAME:-v-office}-api.loadbalancer.server.port=5000"
   healthcheck:
     test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/healthz', timeout=5)\""]
+    start_interval: 1s
     interval: 30s
     timeout: 10s
     start_period: 15s
@@ -150,7 +164,7 @@ x-v-office-storage-base: &v-office-storage-base
 
 x-v-office-collabora-base: &v-office-collabora-base
   restart: unless-stopped
-  pull_policy: always
+  pull_policy: missing
   # coolwsd 建 jail 需要 unshare 用户命名空间与 bind-mount（coolmount 要
   # CAP_SYS_ADMIN）。缺它不报错但会退回"逐文件 hardlink"，几万个文件在慢盘
   # 上要 10~15 分钟，期间 discovery 全部超时（2026-10-15 线上实测）。
@@ -165,6 +179,8 @@ x-v-office-collabora-base: &v-office-collabora-base
     vos_default:
       aliases:
         - v-office-collabora
+  volumes:
+    - *v-office-runtime
   labels:
     - "traefik.enable=true"
     - "traefik.docker.network=vos_default"
@@ -191,6 +207,7 @@ x-v-office-collabora-base: &v-office-collabora-base
   healthcheck:
     # 该镜像里没有 shell，只能用 coolwsd 自带的探针
     test: ["CMD", "/usr/bin/coolwsd", "--probe"]
+    start_interval: 1s
     interval: 30s
     timeout: 10s
     # Collabora 启动时要拉起 LibreOffice，首次启动明显慢于另两个服务
