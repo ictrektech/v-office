@@ -3,6 +3,7 @@
 # 平铺 page：与其他应用（HybRAG/Model-Hub）一致的门户导航形态
 # =============================================================================
 
+router-type: structured
 routers:
   - id: v-office
     kind: page
