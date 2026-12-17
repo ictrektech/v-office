@@ -3,7 +3,7 @@
 # 平铺 page：与其他应用（HybRAG/Model-Hub）一致的门户导航形态
 # =============================================================================
 
-router-type: structured
+router-type: flatten
 routers:
   - id: v-office
     kind: page
@@ -12,7 +12,6 @@ routers:
       # （同平台的 Model-Hub 也是两种语言都写 Model-Hub）
       zh-CN: V-Office
       en: V-Office
-    icon: lucide:file-text
     order: 200
     iframe-src: /app/com.ictrek.v-office/?v=__APP_VERSION__
     keep-alive: true

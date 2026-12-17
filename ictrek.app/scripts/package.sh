@@ -524,8 +524,8 @@ verify_package() {
     die "docker-compose.yml redirect must target ${ROUTER_HASH_PATH}"
   fi
   routers_text="$(tar xOf "$app_tarball" routers.yml)"
-  if ! printf '%s\n' "$routers_text" | grep -Fxq 'router-type: structured'; then
-    die "routers.yml must declare router-type: structured (platform uses the app icon only for structured apps)"
+  if ! printf '%s\n' "$routers_text" | grep -Fxq 'router-type: flatten'; then
+    die "routers.yml must declare router-type: flatten (single top-level sidebar entry with the app icon)"
   fi
   router_iframe_src="${ROUTER_IFRAME_SRC/__APP_VERSION__/${APP_VERSION}}"
   if ! printf '%s\n' "$routers_text" | grep -Fq "  - id: ${ROUTER_PAGE_ID}"; then
