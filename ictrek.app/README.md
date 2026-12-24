@@ -138,12 +138,8 @@ FEISHU_CONFIG_FILE=/home/jhu/.feishu.components.json ./build_image.sh --target a
 4. GitHub Actions（`.github/workflows/vos-release.yml`）读取飞书版本、打包 `v-office_{version}_pull.tar`、创建公开 tag `v{version}` 与 release，并发布到 VOS App Store。
 5. 发布后用 `gh run list` / `gh run view --log-failed` 确认 CI 成功，不要默认成功。
 
-## 通过 Console 发布到应用商店
-
-GitHub Release 完成后，独立的 `appstore` 任务在受限环境 `vos-appstore` 中调用 V-Scheduler 的共享发布工具。在环境中配置直连地址 `VOS_APPSTORE_URL`（只含协议、主机和端口）、`VOS_CONSOLE_USERNAME` 和 `VOS_CONSOLE_PASSWORD`。只允许可信发布分支和本应用的触发标签使用该环境。
-
-任务核对 GitHub 安装包摘要和清单中的 `com.ictrek.v-office`，通过 OIDC 发布到 `apps-prod` 的 `stable` 渠道，回查版本并比对下载内容。若仅商店步骤失败，先检查该版本是否已入库。确认未入库后只重跑失败任务，不覆盖已有版本。
-
 ## Immediate VOS publication
+
+The release administrator configures `VOS_DISPATCH_TOKEN` in the restricted `vos-appstore` environment. Store credentials stay exclusively in `ictrektech/vos-publisher`.
 
 The release workflow submits the release digest to the central publisher and waits for the stable download to match the packaged bytes. Check the appstore job for the delivery link. If it fails, retry the failed job for the same release. Developers need no local dispatch credentials or central repository access.
